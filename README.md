@@ -165,3 +165,5 @@ uvx ruff check .
 ```
 
 CI runs both on every pull request.
+
+## Startup Locally : uv run python app.py
