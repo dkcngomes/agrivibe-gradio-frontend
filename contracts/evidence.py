@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """How the evidence reads: tool names, citations, a specialist's numbers and its outcome. Plain functions."""
 
 import re

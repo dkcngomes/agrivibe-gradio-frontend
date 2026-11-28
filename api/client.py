@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """The HTTP calls to the AgriVibe backend, with every failure turned into one readable error.
 
 The UI never tells the backend who the farmer is: the backend decides that on the server.

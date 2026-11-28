@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """The text around the chat: the header, the greeting, the farmer, the offline alert, the thread list."""
 
 import re

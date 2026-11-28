@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """Settings, read once from .env in this folder. Variables already set in the environment win."""
 
 import os

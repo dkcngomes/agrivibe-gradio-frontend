@@ -1,3 +1,8 @@
+| Project | AgriVibes MCP Multi Agent Orchestration |
+| --- | --- |
+| Maintained By | D.K.C.N Gomes |
+| Year | 2026 |
+
 # AgriVibe UI
 
 The Gradio frontend for AgriVibe, a multi-agent farm advisor for paddy farmers in Sri Lanka.

@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """Turns as gr.Chatbot messages: the question, how AgriVibe worked it out, its answer and sources.
 
 Everything here is Markdown, never HTML. gr.Chatbot sanitises any HTML inside a message

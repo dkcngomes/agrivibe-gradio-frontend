@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """The conversation list: opening the page, opening, starting and deleting conversations.
 
 Every handler that changes the open conversation returns the same five values, in the order of

@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """AgriVibe's look: shadcn/ui's neutral palette, set through Gradio's own theme.
 
 Almost everything is a theme variable, so light and dark mode both follow from this one definition

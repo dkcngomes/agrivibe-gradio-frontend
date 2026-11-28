@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """The backend's contract, as the UI reads it.
 
 The UI never imports the backend's code. These models copy only the parts of the backend's

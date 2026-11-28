@@ -1,3 +1,8 @@
+| Project | AgriVibes MCP Multi Agent Orchestration |
+| --- | --- |
+| Maintained By | D.K.C.N Gomes |
+| Year | 2026 |
+
 # Teaching docs: AIE 3.0 · Level 6 Lesson 5
 
 Gradio + API development for AgriVibe, from the session of 1 Nov 2026.

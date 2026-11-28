@@ -1,3 +1,9 @@
+<!--
+Project: AgriVibes MCP Multi Agent Orchestration
+Maintained By: D.K.C.N Gomes
+Year: 2026
+-->
+
 # Notes
 
 - Audience: the AIE 3.0 cohort reviewing L6L5 (session of 2026-11-01). Manu teaches; the pack is for learners.

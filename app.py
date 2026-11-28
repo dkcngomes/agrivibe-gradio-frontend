@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """AgriVibe's Gradio frontend: the page, and which handler runs for each event.
 
 It runs as its own process and only talks to the backend over HTTP. Start FieldSat and the

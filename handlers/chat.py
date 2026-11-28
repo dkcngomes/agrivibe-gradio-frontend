@@ -1,3 +1,7 @@
+# Project: AgriVibes MCP Multi Agent Orchestration
+# Maintained By: D.K.C.N Gomes
+# Year: 2026
+
 """Asking and answering: the two events behind every question.
 
 `ask` shows the question at once, with a pending thought, without the queue. Its `.success`
