@@ -1,3 +1,7 @@
+# Project : AgriVibes MCP Multi Agent Orchestration
+# Maintained By : D.K.C.N Gomes
+# Year : 2026
+
 # syntax=docker/dockerfile:1
 
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS uv
