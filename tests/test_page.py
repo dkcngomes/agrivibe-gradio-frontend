@@ -11,4 +11,4 @@ def test_the_header_names_the_conversation_field_and_backend():
 
 
 def test_the_greeting_uses_the_first_name():
-    assert page.greeting("Gamarala").startswith("## Hello, Gamarala\n")
+    assert page.greeting("Raala").startswith("## Hello, Raala\n")
