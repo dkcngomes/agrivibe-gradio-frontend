@@ -28,4 +28,6 @@ SUGGESTIONS = [
     "Is field SL-PADDY-SAT-FAIL stressed?",
     "Has it rained much on field SL-PADDY-WEATHER-FAIL?",
     "Should I apply urea on field SL-PADDY-SLOW this week?",
+    "Should I spray?",
+    "How is weather tommorrow?",
 ]

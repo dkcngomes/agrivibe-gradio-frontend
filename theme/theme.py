@@ -22,7 +22,7 @@ THEME = gr.themes.Base(
 ).set(
     # Surfaces: white and near-black; the sidebar is one step darker or lighter.
     body_background_fill="#ffffff",
-    body_background_fill_dark="#0a0a0a",
+    body_background_fill_dark="#0a2902", # MAIN BACKGROUND COLOR OF THE APP
     body_text_color="#0a0a0a",
     body_text_color_dark="#fafafa",
     body_text_color_subdued="#737373",
@@ -30,13 +30,13 @@ THEME = gr.themes.Base(
     background_fill_primary="#ffffff",
     background_fill_primary_dark="#0a0a0a",
     background_fill_secondary="#ffffff",  # Gradio paints the chat panel and its reply bubbles with this:
-    background_fill_secondary_dark="#0a0a0a",  # the page colour, so replies sit on the page as in shadcn
+    background_fill_secondary_dark="#08180f",  # the page colour, so replies sit on the page as in shadcn
     border_color_primary="#e5e5e5",
     border_color_primary_dark="#262626",
     # Blocks: no boxes around components, as in shadcn's chat template. They take the page's colour,
     # which also covers the grey Gradio paints behind grouped inputs (--border-color-primary).
     block_background_fill="#ffffff",
-    block_background_fill_dark="#0a0a0a",
+    block_background_fill_dark="#0e3600",
     block_border_width="0px",
     block_shadow="none",
     block_label_text_color="#737373",
