@@ -5,7 +5,7 @@
 
 # Teaching docs: AIE 3.0 · Level 6 Lesson 5
 
-Gradio + API development for AgriVibe, from the session of 1 Nov 2026.
+Gradio + API development for AgriVibe
 
 | File | What it is |
 |---|---|
