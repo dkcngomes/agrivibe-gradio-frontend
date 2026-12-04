@@ -67,11 +67,19 @@ with gr.Blocks(title="AgriVibe", fill_height=True) as demo:
     question = gr.State("")  # the question being answered, kept while the textbox is cleared
 
     with gr.Sidebar(width=280, elem_classes="app-sidebar"):
-        gr.Markdown("###### AgriVibe")
+        gr.Markdown("## AgriVibe")
+        gr.Markdown(page.farmer(settings.FARMER_NAME, settings.FARMER_ID), elem_classes="")
+        gr.Markdown(
+            "### Your field, understood.\n"
+            "AgriVibe helps paddy farmers explore crop health, weather, and field decisions "
+            "using satellite observations and agricultural guidance.  \n"
+            "D.K.C.N Gomes © 2026",
+            elem_classes="app-intro",
+        )        
+
         new = gr.Button("New chat", variant="primary", size="sm")
         threads = gr.Radio(label="Conversations", choices=[], container=False, elem_classes="app-threads")
         delete = gr.Button("Delete conversation", variant="stop", size="sm")
-        gr.Markdown(page.farmer(settings.FARMER_NAME, settings.FARMER_ID), elem_classes="app-farmer")
 
     with gr.Column(scale=1, elem_classes="app-main"):  # the chat column, centred at a readable width
         top = gr.Markdown(page.header(None, None, None), elem_classes="app-header")
