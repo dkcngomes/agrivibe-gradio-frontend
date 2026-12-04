@@ -69,7 +69,7 @@ def open_thread(thread_id: str | None):
         return opened(thread_id)
     except BackendUnavailable as error:
         gr.Warning(str(error))
-        return fresh()
+        return fresh() # Reload Application State, clear the chat, and reload the sidebar list
 
 
 def delete_thread(thread_id: str | None):
@@ -84,4 +84,4 @@ def delete_thread(thread_id: str | None):
         gr.Warning(str(error))
         return (gr.skip(),) * 5
     gr.Info("Conversation deleted.")
-    return fresh()
+    return fresh() # Reload Application State, clear the chat, and reload the sidebar list

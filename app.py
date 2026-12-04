@@ -28,7 +28,14 @@ from theme.theme import AVATAR, LAUNCH
 
 logging.basicConfig(format="%(levelname)s:     %(name)s: %(message)s")
 
+def validate_input(text):
+    if not text or not text.strip():
+        raise gr.Error(message="Type a question first.", duration=3, title="Invalid Input")
+    return text.strip()
 
+# Append Thread ID to the URL when a new conversation is created, or an existing one is opened. 
+# Remove it when a conversation is deleted. The URL is the only place the open conversation is kept,
+#  so a refresh, a bookmark or a shared link all reopen it.
 def write_url(method: str) -> str:
     """Browser JS that puts the thread id in the URL (`?thread=<id>`), or takes it out for a new chat.
 
@@ -49,16 +56,18 @@ def write_url(method: str) -> str:
 
 # Back and Forward change the URL without telling Gradio, so reload: on_load reads the URL again.
 RELOAD_ON_BACK = "() => { window.addEventListener('popstate', () => location.reload()); }"
-
+# Start redering UI 
 with gr.Blocks(title="AgriVibe", fill_height=True) as demo:
     # The open conversation's id. The URL is its source of truth; this copy is a hidden Textbox,
     # not gr.State, because gr.State never reaches the browser, and the JS below needs to read it.
     thread_id = gr.Textbox(visible=False)
+    # Application state: the open conversation's turns, and the question being answered. The
+    # question is kept while the textbox is cleared, so the pending thought can show it.
     turns = gr.State([])  # the open conversation's turns
     question = gr.State("")  # the question being answered, kept while the textbox is cleared
 
     with gr.Sidebar(width=280, elem_classes="app-sidebar"):
-        gr.Markdown("### AgriVibe")
+        gr.Markdown("###### AgriVibe")
         new = gr.Button("New chat", variant="primary", size="sm")
         threads = gr.Radio(label="Conversations", choices=[], container=False, elem_classes="app-threads")
         delete = gr.Button("Delete conversation", variant="stop", size="sm")
@@ -101,12 +110,18 @@ with gr.Blocks(title="AgriVibe", fill_height=True) as demo:
 
     # Opening the page settles the URL in place (a deleted thread drops out), adding no history.
     demo.load(conversations.on_load, outputs=[alert, *conversation], **quiet).then(None, thread_id, js=write_url("replaceState"))
+
     # Every later change of conversation is a new history entry, so Back returns to it.
     thread_id.change(None, thread_id, js=write_url("pushState"))
-    box.submit(chat_handlers.ask, [box, turns], [box, chat, question], queue=False).success(**answer_event)
+    # The textbox is cleared before the slow backend call starts, so the pending thought can show it.
+    # CHAT BOX
+    box.submit(fn=validate_input, inputs=[box], outputs=[box]).then(fn=chat_handlers.ask, inputs=[box, turns], outputs=[box, chat, question], queue=False).success(**answer_event)
+    # Example Tiles
     chat.example_select(chat_handlers.suggest, turns, [box, chat, question], queue=False).success(**answer_event)
     new.click(conversations.fresh, outputs=conversation, queue=False, **quiet)
+    # Thread History List
     threads.input(conversations.open_thread, threads, conversation, **quiet)
+    # Delete the open conversation, then reload the sidebar and clear the chat. The JS asks for confirmation first.
     delete.click(
         conversations.delete_thread,
         thread_id,

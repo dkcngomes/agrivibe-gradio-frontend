@@ -116,7 +116,7 @@ def test_answer_fills_the_chat_the_header_and_the_sidebar(fake, caplog):
     assert "Used 1 source" in text(messages)
     assert "Should I spray?" in header and "SL-PADDY-SAT-FAIL" in header
     assert threads.value == "thread-1" and threads.choices[0] == ("Should I spray?", "thread-1")
-    assert '"farmer_id": "frm_7f3a9c2e"' in caplog.text
+    assert '"farmer_id": "frm_gampaha_007"' in caplog.text
     assert '"specialists": {"weather": "ok", "farm_context": "no_data", "knowledge": "ok"}' in caplog.text
 
 

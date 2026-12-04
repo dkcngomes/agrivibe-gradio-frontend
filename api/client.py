@@ -78,8 +78,10 @@ class AgriVibeClient:
             return response.json() if response.content else None
         except httpx.TimeoutException as error:
             raise BackendUnavailable("AgriVibe took too long to answer. Try again in a moment.") from error
+        
         except httpx.ConnectError as error:
             raise BackendUnavailable("AgriVibe's advisory service is not reachable right now.") from error
+        
         except httpx.HTTPStatusError as error:
             status = error.response.status_code
             if status == 404:

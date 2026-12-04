@@ -417,7 +417,7 @@ cd agrivibe-fe && uv run python app.py</pre></div>
       <style>svg .t{font:500 18px 'Founders Grotesk',system-ui,sans-serif;fill:#1d1d1b}svg .m{font:13px 'Code Mono',ui-monospace,monospace;fill:#3f3f46}svg .c{font:600 15px 'Code Mono',ui-monospace,monospace;fill:#6510c4}</style>
       <rect x="10" y="30" width="220" height="130" rx="18" fill="#f5f5f5" stroke="#e5e5e5"/>
       <text x="30" y="62" class="t">Farmer</text>
-      <text x="30" y="92" class="m">id   frm_7f3a9c2e</text><text x="30" y="114" class="m">name Raala</text><text x="30" y="136" class="m">(from .env today)</text>
+      <text x="30" y="92" class="m">id   frm_gampaha_007</text><text x="30" y="114" class="m">name Raala</text><text x="30" y="136" class="m">(from .env today)</text>
       <rect x="340" y="30" width="220" height="130" rx="18" fill="hsl(209 100% 96%)" stroke="hsl(209 100% 50%)"/>
       <text x="360" y="62" class="t">Thread</text>
       <text x="360" y="92" class="m">thread_id · title</text><text x="360" y="114" class="m">created_at · updated_at</text><text x="360" y="136" class="m">turns (a count)</text>
@@ -535,7 +535,7 @@ pool = AsyncConnectionPool(url, ...)
     <p>Each request then picks up the shared service through FastAPI's <code>Depends</code><sup class="cite"><a href="https://fastapi.tiangolo.com/tutorial/dependencies/" target="_blank" rel="noopener">2</a></sup>, and tests swap it with <code>dependency_overrides</code><sup class="cite"><a href="https://fastapi.tiangolo.com/advanced/testing-dependencies/" target="_blank" rel="noopener">3</a></sup>.</p>
 
     <h3>Step 2 · AgriVibe's own tables</h3>
-    <p>In the session, threads and turns were also saved in LangGraph's store: JSON under text keys like <code>threads.frm_7f3a9c2e</code>. Manu called it flat, with normalising to come. The trouble with flat: the model from lesson 01 existed <strong>only in those strings</strong>. Postgres couldn't check a thread's owner, join a thread to its turns, or delete them together.</p>
+    <p>In the session, threads and turns were also saved in LangGraph's store: JSON under text keys like <code>threads.frm_gampaha_007</code>. Manu called it flat, with normalising to come. The trouble with flat: the model from lesson 01 existed <strong>only in those strings</strong>. Postgres couldn't check a thread's owner, join a thread to its turns, or delete them together.</p>
     <p>So the backend now owns three tables, written in plain SQL with no ORM. They're exactly the diagram from lesson 01:</p>
   </div>
   <div class="code"><div class="file"><span>agrivibe-be/src/agrivibe/core/schema.sql (trimmed)</span><a href="https://github.com/STEM-Link-AI-Engineer-3-0-Workspace/agrivibe-be/blob/feat/fullstack-prototype/src/agrivibe/core/schema.sql" target="_blank" rel="noopener">view on GitHub ↗</a></div><pre><span class="k">CREATE TABLE</span> farmers (

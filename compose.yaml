@@ -1,9 +1,13 @@
 services:
-  server:
+  agrivibe-frontend-server:
     build:
       context: .
+      dockerfile: Dockerfile
+    image: agrivibe-frontend-server:local
     ports:
       - "7860:7860"
     environment:
       GRADIO_SERVER_NAME: 0.0.0.0
       AGRIVIBE_API: http://host.docker.internal:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
