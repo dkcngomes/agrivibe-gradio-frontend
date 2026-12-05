@@ -15,7 +15,8 @@ def header(title: str | None, field_id: str | None, online: bool | None) -> str:
     if field_id:
         meta.append(f"Field `{field_id}`")
     if online is not None:
-        meta.append("Backend online" if online else "Backend offline")
+        status = '<span class="backend-online">Backend online</span>' if online else "Backend offline"
+        meta.append(f"\n {status}")
     heading = f"**{escape_markdown(title)}**" if title else "**New conversation**"
     return heading + ("  \n" + " · ".join(meta) if meta else "")
 
@@ -32,7 +33,7 @@ def greeting(name: str) -> str:
 
 def farmer(name: str, farmer_id: str) -> str:
     """Who the app is acting for, in the sidebar."""
-    return f"**{escape_markdown(name)}**  \n`{farmer_id}`"
+    return f"**Your Name: {escape_markdown(name)}**\n`Id: {farmer_id}`"
 
 
 def offline_alert(api: str) -> str:

@@ -17,6 +17,11 @@ footer { display: none !important; }
 /* Sidebar: a faint tint and a hairline edge, mixed from the theme so it works light and dark. */
 .app-sidebar { background: color-mix(in srgb, var(--body-text-color) 3%, var(--body-background-fill)) !important;
   border-right: 1px solid var(--border-color-primary); }
+.block.app-intro { margin: 1rem 0 0; padding: 1rem 0.9rem 0.9rem; border: 1px solid #fff !important;
+  border-top-width: 2px !important;
+  border-radius: 0.75rem; background: color-mix(in srgb, var(--body-text-color) 3%, var(--body-background-fill)); }
+.app-intro h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; }
+.app-intro p { margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--body-text-color-subdued); }
 .app-threads label { width: 100%; }
 .app-threads input[type="radio"] { display: none; }
 .app-threads label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -31,6 +36,9 @@ footer { display: none !important; }
 .block.app-header { padding: 1rem 0 0.75rem; border-bottom: 1px solid var(--border-color-primary); }
 .app-header p { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--body-text-color-subdued); }
 .app-header strong { font-size: 0.9375rem; font-weight: 600; color: var(--body-text-color); }
+.app-header .backend-online { color: #22c55e; font-weight: 600; animation: backend-online-blink 1.2s ease-in-out infinite; }
+@keyframes backend-online-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .app-header .backend-online { animation: none; } }
 
 /* Messages: AgriVibe's replies sit on the page, the farmer's are a soft pill, copy buttons stay quiet. */
 .app-chat .message.bot { border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
