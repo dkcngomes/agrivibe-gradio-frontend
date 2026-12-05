@@ -17,6 +17,7 @@ backend first (see README.md), then, in this repo:
 """
 
 import logging
+import os
 
 import gradio as gr
 
@@ -27,6 +28,8 @@ from handlers import conversations
 from theme.theme import AVATAR, LAUNCH
 
 logging.basicConfig(format="%(levelname)s:     %(name)s: %(message)s")
+
+DEVELOPER_NAME = os.getenv("DEVELOPER_NAME", "D.K Nipuna Gomes")
 
 def validate_input(text):
     if not text or not text.strip():
@@ -68,12 +71,13 @@ with gr.Blocks(title="AgriVibe", fill_height=True) as demo:
 
     with gr.Sidebar(width=280, elem_classes="app-sidebar"):
         gr.Markdown("## AgriVibe")
+        gr.Markdown("###### v 0.3.1", elem_classes="app-version")
         gr.Markdown(page.farmer(settings.FARMER_NAME, settings.FARMER_ID), elem_classes="")
         gr.Markdown(
             "### Your field, understood.\n"
             "AgriVibe helps paddy farmers explore crop health, weather, and field decisions "
             "using satellite observations and agricultural guidance.  \n"
-            "D.K.C.N Gomes © 2026",
+            f"{DEVELOPER_NAME} © 2026",
             elem_classes="app-intro",
         )        
 
