@@ -34,8 +34,7 @@ def ask(text: str, turns: list[Turn]):
     """Shows the question at once, with a pending thought, before the slow backend call starts."""
     question = text.strip()
     if not question:
-        gr.Error(message="Type a question first.", duration=3, title="Invalid Input")
-        return "", messages.chat_messages(turns), ""
+        raise gr.Error(message="Type a question first.", duration=3, title="Invalid Input")
     return "", messages.chat_messages(turns, pending=question), question
 
 
