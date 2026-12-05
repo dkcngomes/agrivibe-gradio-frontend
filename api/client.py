@@ -51,7 +51,10 @@ class AgriVibeClient:
 
     def chat(self, message: str, thread_id: str | None = None) -> ChatReply:
         """Sends one message to the orchestrator. None starts a new conversation."""
-        return read(ChatReply, self._call("POST", "/chat", json={"user_id": settings.FARMER_NAME  ,"message": message, "thread_id": thread_id}))
+        return read(
+            ChatReply,
+            self._call("POST", "/chat", json={"message": message, "thread_id": thread_id}),
+        )
 
     def list_threads(self) -> list[ThreadSummary]:
         """The farmer's conversations, the most recently used first."""
