@@ -2,7 +2,7 @@
 # Maintained By : D.K.C.N Gomes
 # Year : 2026
 
-name: name: Container build gradio front end
+name: Container build gradio front end
 
 on:
   pull_request:
