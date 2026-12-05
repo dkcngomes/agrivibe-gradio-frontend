@@ -1,0 +1,45 @@
+# Project : AgriVibes MCP Multi Agent Orchestration
+# Maintained By : D.K.C.N Gomes
+# Year : 2026
+
+name: CI
+
+on:
+  pull_request:
+    paths:
+      - "compose.yaml"
+      - "Dockerfile"
+      - "*.py"
+      - "api/**"
+      - "contracts/**"
+      - "handlers/**"
+      - "theme/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".env.example"
+      - ".github/workflows/compose.yml"
+  push:
+    branches: [main]
+    paths:
+      - "compose.yaml"
+      - "Dockerfile"
+      - "*.py"
+      - "api/**"
+      - "contracts/**"
+      - "handlers/**"
+      - "theme/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".env.example"
+      - ".github/workflows/compose.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose config --quiet
+      - run: docker compose build
