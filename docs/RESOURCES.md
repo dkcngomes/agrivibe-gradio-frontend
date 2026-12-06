@@ -46,7 +46,7 @@ Year: 2026
   Use for: the "make it a data problem" answer to slow reads.
 - [Martin Fowler: GUI Architectures](https://martinfowler.com/eaaDev/uiArchs.html)
   MVC, MVP and friends. Use for: "is Gradio MVC?".
-- The code: [agrivibe-be (feat/fullstack-prototype)](https://github.com/STEM-Link-AI-Engineer-3-0-Workspace/agrivibe-be/tree/feat/fullstack-prototype), [agrivibe-fe](https://github.com/STEM-Link-AI-Engineer-3-0-Workspace/agrivibe-fe), [fieldsat-mcp-server](https://github.com/STEM-Link-AI-Engineer-3-0-Workspace/fieldsat-mcp-server)
+
 
 ## Wisdom (Communities)
 
