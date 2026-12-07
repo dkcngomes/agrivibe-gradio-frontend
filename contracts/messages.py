@@ -4,12 +4,25 @@
 
 """Turns as gr.Chatbot messages: the question, how AgriVibe worked it out, its answer and sources.
 
-Everything here is Markdown, never HTML. gr.Chatbot sanitises any HTML inside a message
-(sanitize_html=True, its default), so text from the backend can be shown as it is.
+gr.Chatbot sanitises HTML inside a message (sanitize_html=True, its default). Bracketed text is
+escaped before being wrapped in a span, so backend text cannot add markup through that styling.
 """
+
+import html
+import re
 
 from api.models import Turn
 from contracts.evidence import FINDING_OF, FINDING_TITLES, STEPS, cite, evidence, status
+
+BRACKETED_TEXT = re.compile(r"\[[^\]\r\n]*\]") # hightlight knowledge AI evidence in square brackets
+
+
+def highlight_bracketed_text(text: str) -> str:
+    """Wrap bracketed text for styling, escaping its contents before adding safe markup."""
+    return BRACKETED_TEXT.sub(
+        lambda match: f'<span class="bracketed-text">{html.escape(match.group(0))}</span>',
+        text,
+    )
 
 
 def thought(title: str, content: str = "", **metadata) -> dict:
@@ -73,4 +86,8 @@ def chat_messages(turns: list[Turn], *, pending: str | None = None, failed: tupl
             {"role": "user", "content": pending},
             thought("Asking the agents", "The orchestrator is choosing which specialists to ask.", status="pending"),
         ]
+    for message in messages:
+        content = message.get("content")
+        if isinstance(content, str):
+            message["content"] = highlight_bracketed_text(content) # highlight FieldOracle evidence in square brackets
     return messages
