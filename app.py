@@ -18,6 +18,7 @@ backend first (see README.md), then, in this repo:
 
 import logging
 import os
+from typing import Any, Literal
 
 import gradio as gr
 
@@ -106,38 +107,50 @@ with gr.Blocks(title="AgriVibe", fill_height=True) as demo:
 
     # What every handler that changes the open conversation returns, in this order.
     conversation = [chat, thread_id, turns, top, threads]
-    answer_event = {
-        "fn": chat_handlers.answer,
-        "inputs": [question, thread_id, turns],
-        "outputs": conversation,
-        "concurrency_limit": 10,  # Gradio's default is 1: a second tab would wait for the first one's answer
-        "show_progress": "hidden",  # the pending thought in the chat already shows the progress
-    }
+    answer_inputs = [question, thread_id, turns]
 
     # Gradio's default overlay dims every output with "processing | 0.4s". Opening, starting and
     # deleting a conversation take well under a second, so these events show nothing while they run.
-    quiet = {"show_progress": "hidden"}
 
     # Opening the page settles the URL in place (a deleted thread drops out), adding no history.
-    demo.load(conversations.on_load, outputs=[alert, *conversation], **quiet).then(None, thread_id, js=write_url("replaceState"))
+    demo.load(conversations.on_load, outputs=[alert, *conversation], show_progress="hidden").then(
+        None, thread_id, js=write_url("replaceState")
+    )
 
     # Every later change of conversation is a new history entry, so Back returns to it.
     thread_id.change(None, thread_id, js=write_url("pushState"))
     # The textbox is cleared before the slow backend call starts, so the pending thought can show it.
     # CHAT BOX
-    box.submit(fn=validate_input, inputs=[box], outputs=[box]).then(fn=chat_handlers.ask, inputs=[box, turns], outputs=[box, chat, question], queue=False).success(**answer_event)
+    box.submit(fn=validate_input, inputs=[box], outputs=[box]).then(
+        fn=chat_handlers.ask,
+        inputs=[box, turns],
+        outputs=[box, chat, question],
+        queue=False,
+    ).success(
+        fn=chat_handlers.answer,
+        inputs=answer_inputs,
+        outputs=conversation,
+        concurrency_limit=10,
+        show_progress="hidden",
+    )
     # Example Tiles
-    chat.example_select(chat_handlers.suggest, turns, [box, chat, question], queue=False).success(**answer_event)
-    new.click(conversations.fresh, outputs=conversation, queue=False, **quiet)
+    chat.example_select(chat_handlers.suggest, turns, [box, chat, question], queue=False).success(
+        fn=chat_handlers.answer,
+        inputs=answer_inputs,
+        outputs=conversation,
+        concurrency_limit=10,
+        show_progress="hidden",
+    )
+    new.click(conversations.fresh, outputs=conversation, queue=False, show_progress="hidden")
     # Thread History List
-    threads.input(conversations.open_thread, threads, conversation, **quiet)
+    threads.input(conversations.open_thread, threads, conversation, show_progress="hidden")
     # Delete the open conversation, then reload the sidebar and clear the chat. The JS asks for confirmation first.
     delete.click(
         conversations.delete_thread,
         thread_id,
         conversation,
         js="(id) => (id && confirm('Delete this conversation and its evidence?')) ? id : null",
-        **quiet,
+        show_progress="hidden",
     )
 
 
