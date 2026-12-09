@@ -29,8 +29,6 @@ from theme.theme import AVATAR, LAUNCH
 
 logging.basicConfig(format="%(levelname)s:     %(name)s: %(message)s")
 
-DEVELOPER_NAME = os.getenv("DEVELOPER_NAME", "D.K Nipuna Gomes")
-
 def validate_input(text):
     if not text or not text.strip():
         raise gr.Error(message="Type a question first.", duration=3, title="Invalid Input")
@@ -70,14 +68,14 @@ with gr.Blocks(title="AgriVibe", fill_height=True) as demo:
     question = gr.State("")  # the question being answered, kept while the textbox is cleared
 
     with gr.Sidebar(width=280, elem_classes="app-sidebar"):
-        gr.Markdown("## AgriVibe")
+        gr.Markdown("# AgriVibe")
         gr.Markdown("###### v 0.3.1", elem_classes="app-version")
         gr.Markdown(page.farmer(settings.FARMER_NAME, settings.FARMER_ID), elem_classes="")
         gr.Markdown(
-            "### Your field, understood.\n"
-            "AgriVibe helps paddy farmers explore crop health, weather, and field decisions "
-            "using satellite observations and agricultural guidance.  \n"
-            f"{DEVELOPER_NAME} © 2026",
+            "#### Your field, understood.\n"
+            "AgriVibe helps you explore crop health, explore field decisions "
+            "using satellite observations and agricultural guidance of your registered farming fields.  \n"
+            "D.K Nipuna Gomes © 2026",
             elem_classes="app-intro",
         )        
 

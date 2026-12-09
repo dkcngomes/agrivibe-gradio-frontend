@@ -26,14 +26,14 @@ def greeting(name: str) -> str:
     first = name.split()[0] if name.split() else "there"
     return (
         f"## Hello, {escape_markdown(first)}\n"
-        "Ask about your paddy field. The agents check satellite data, the weather and the "
+        "Ask about your registered farming fields. The agents check satellite data, the weather and the "
         "Department of Agriculture's guides before they answer."
     )
 
 
 def farmer(name: str, farmer_id: str) -> str:
     """Who the app is acting for, in the sidebar."""
-    return f"**Your Name: {escape_markdown(name)}**\n`Id: {farmer_id}`"
+    return f"**Farmer Name: {escape_markdown(name)}**\n`Id: {farmer_id}`"
 
 
 def offline_alert(api: str) -> str:

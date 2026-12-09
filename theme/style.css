@@ -47,6 +47,7 @@ footer { display: none !important; }
 
 /* Messages: AgriVibe's replies sit on the page, the farmer's are a soft pill, copy buttons stay quiet. */
 .app-chat .message.bot { border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+.app-chat .bracketed-text { color: #eab308; }
 .app-chat .message ul { list-style: disc; }
 .app-chat .message.user { border: 0; border-radius: 1.125rem; padding: 0.5rem 1rem; }
 .app-chat .icon-button { --border-color: transparent; --bg-color: transparent; opacity: 0.6; }
