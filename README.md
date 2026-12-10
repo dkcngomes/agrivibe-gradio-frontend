@@ -169,3 +169,10 @@ uvx ruff check .
 CI runs both on every pull request.
 
 ## Startup Locally : uv run python app.py
+
+## LIVE
+========
+WEB - https://agrivibe-gradio-frontend.onrender.com/
+
+MCP SERVER -  https://agrivibe-mcp-server.onrender.com/mcp/
+API BACKEND  - https://agrivibe-multi-agent-orchestrator.onrender.com/ 
