@@ -1,6 +1,6 @@
 | Project | AgriVibes MCP Multi Agent Orchestration |
 | --- | --- |
-| Maintained By | D.K.C.N Gomes |
+| Maintained by | D.K.C.N Gomes |
 | Year | 2026 |
 
 # AgriVibe UI
@@ -29,8 +29,8 @@ cp .env.example .env
 
 The UI needs no API keys; the backend holds them. `.env` has:
 
-| Variable | Default | What it does |
-|---|---|---|
+| Variable | Default | Description |
+| --- | --- | --- |
 | `AGRIVIBE_API` | `http://127.0.0.1:8000` | Where the backend runs |
 | `AGRIVIBE_TIMEOUT` | `180` | Seconds to wait for one chat turn. Decision questions can take two minutes |
 | `FARMER_ID`, `FARMER_NAME` | `frm_gampaha_007`, `Domingo` | **Keep these the same as in `agrivibe-be`'s `.env`.** Shown on the page and written to the log, never sent |
@@ -159,7 +159,7 @@ Imports run one way: `app → handlers → api + contracts`. Nothing imports `ap
 Then click **New conversation** and ask "Has it rained on my field?". The backend remembers your
 field from earlier conversations, so it answers without asking which field.
 
-## Test
+## Tests
 
 ```bash
 uv run pytest
@@ -168,4 +168,8 @@ uvx ruff check .
 
 CI runs both on every pull request.
 
-## Startup Locally : uv run python app.py
+## Live services
+
+- **Web app:** <https://agrivibe-gradio-frontend.onrender.com/>
+- **MCP server:** <https://agrivibe-mcp-server.onrender.com/mcp/>
+- **API backend:** <https://agrivibe-multi-agent-orchestrator.onrender.com/>
