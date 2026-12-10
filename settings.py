@@ -25,10 +25,10 @@ SUGGESTIONS = [
     "What are my registered fields?",
     "Is my Minneriya paddy field stressed?",
     "Should I spray fungicide on my Minneriya field this week?",
-    "What is the urea rate for Bg 352?",
-    "Is field SL-PADDY-SAT-FAIL stressed?",
-    "Has it rained much on field SL-PADDY-WEATHER-FAIL?",
-    "Should I apply urea on field SL-PADDY-SLOW this week?",
-    "Should I spray?",
+    "What is the urea rate for Bg 352?", 
+    "Is field SL-PADDY-SAT-FAIL stressed?", # Test: the knowledge agent finds no satellite data for this field, so it fails.
+    "Has it rained much on field SL-PADDY-WEATHER-FAIL?", # Test: the knowledge agent finds no weather data for this field, so it fails.
+    "Should I apply urea on field SL-PADDY-SLOW this week?", # Test: the knowledge agent finds satellite and weather data, but the backend stalls for 2 minutes before it answers.
+    "Should I spray?", # Test: the knowledge agent finds saved requirements for the field with saved data
     
 ]
