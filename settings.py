@@ -2,20 +2,22 @@
 # Maintained By: D.K.C.N Gomes
 # Year: 2026
 
-"""Settings, read once from .env in this folder. Variables already set in the environment win."""
+"""Settings from the shared AgriVibe root .env; environment variables take precedence."""
 
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+ROOT_ENV = Path(__file__).resolve().parents[1] / ".env"
+load_dotenv(ROOT_ENV)
 
 API = os.getenv("AGRIVIBE_API", "http://127.0.0.1:8000")
 # Seconds to wait for one chat turn. A decision question whose knowledge agent runs many searches
 # has taken two minutes, and a timeout looks like a broken app.
 TIMEOUT = float(os.getenv("AGRIVIBE_TIMEOUT", "180"))
 
-# Who the backend acts for. The backend decides this from its own .env; this copy, kept in sync by
+# Who the backend acts for. The backend decides this from the shared .env; this copy, kept in sync by
 # hand, is only for the page and the log. It is never sent: the backend would not accept it anyway.
 FARMER_ID = os.getenv("FARMER_ID", "frm_gampaha_007")
 FARMER_NAME = os.getenv("FARMER_NAME", "Domingo")
