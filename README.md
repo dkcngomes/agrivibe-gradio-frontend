@@ -1,5 +1,4 @@
-![Project Logo](assests/DKCNG.png)
-
+<img src="assests/DKCNG.png" alt="Project Logo" width="200" />
 
 | Project | AgriVibes MCP Multi Agent Orchestration |
 | --- | --- |
