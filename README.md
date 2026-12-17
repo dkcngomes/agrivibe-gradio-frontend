@@ -1,4 +1,4 @@
-![Project Logo](assets/DKCNG.png)
+![Project Logo](assests/DKCNG.png)
 
 
 | Project | AgriVibes MCP Multi Agent Orchestration |
