@@ -1,4 +1,4 @@
-<img src="assests/logo/front_end.png" alt="Project Logo" width="100" />
+<img src="assests/logo/front_end.png" alt="Project Logo" width="200" />
 
 | Project | AgriVibes MCP Multi Agent Orchestration |
 | --- | --- |
