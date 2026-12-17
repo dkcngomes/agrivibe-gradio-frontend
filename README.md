@@ -1,3 +1,6 @@
+![Project Logo](assets/DKCNG.png)
+
+
 | Project | AgriVibes MCP Multi Agent Orchestration |
 | --- | --- |
 | Maintained by | D.K.C.N Gomes |
